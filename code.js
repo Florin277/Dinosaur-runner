@@ -108,16 +108,15 @@ function moveObstacle() {
 }
 
 function checkColision(xObstacle, yObstacle, withObstacle, heightObstacle) {
-  if (xObstacle < xDinoPos && xObstacle > (xDinoPos - WIDTH_DINO) &&
-  yObstacle < (yDinoPos + HEIGHT_DINO + 1) ||
-  xDinoPos - WIDTH_DINO  > xObstacle && xDinoPos - WIDTH_DINO < xObstacle + withObstacle &&
-  yObstacle - heightObstacle + 3 < yDinoPos + HEIGHT_DINO - 4) {
+  if (xObstacle < xDinoPos && xObstacle > (xDinoPos - WIDTH_DINO) && yObstacle < (yDinoPos + HEIGHT_DINO + 1) ||
+      xDinoPos - WIDTH_DINO  > xObstacle && xDinoPos - WIDTH_DINO < xObstacle + withObstacle &&
+      yObstacle - heightObstacle + 3 < yDinoPos + HEIGHT_DINO - 4) {
     contex.font = "30px Arial";
     contex.strokeText('Game Over', 300, 150);
     clearInterval(updateGameBoard);
     updateGameBoard = 0;
     finalHeightScore();
-    }
+  }
 }
 
 function finalHeightScore() {
